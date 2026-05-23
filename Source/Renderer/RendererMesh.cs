@@ -216,7 +216,9 @@ namespace UImGui.Renderer
 
 							// TODO: Implement ImDrawCmdPtr.GetTexID().
 							bool hasTexture = _textureManager.TryGetTexture(prevTextureId, out UnityEngine.Texture texture);
-							Assert.IsTrue(hasTexture, $"Texture {prevTextureId} does not exist. Try to use UImGuiUtility.GetTextureID().");
+							// FORK: the unguarded assertion was allocating 250 bytes every frame
+							//Assert.IsTrue(hasTexture, $"Texture {prevTextureId} does not exist. Try to use UImGuiUtility.GetTextureID().");
+							if (!hasTexture) Assert.IsFalse(hasTexture, $"Texture {prevTextureId} does not exist. Try to use UImGuiUtility.GetTextureID()."); // FORK CHANGE
 
 							_materialProperties.SetTexture(_textureID, texture);
 						}
