@@ -361,7 +361,7 @@ namespace UImGui
 			}
 		}
 
-		internal void RenderDrawData(CommandBuffer buffer)
+		internal unsafe void RenderDrawData(CommandBuffer buffer)
 		{
 			if (buffer == null || _renderer == null)
 			{
@@ -375,7 +375,13 @@ namespace UImGui
 			{
 				_renderCommandBuffer.Clear();
 			}
-			_renderer.RenderDrawLists(buffer, ImGui.GetDrawData());
+
+			ImDrawDataPtr drawData = ImGui.GetDrawData();
+			if (drawData.NativePtr != null)
+			{
+				_renderer.RenderDrawLists(buffer, drawData);
+			}
+
 			Constants.DrawListMarker.End();
 		}
 
